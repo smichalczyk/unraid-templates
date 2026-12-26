@@ -18,11 +18,9 @@
   <WebUI>http://[IP]:[PORT:8770]</WebUI>
 
   <Overview>
-    Framewrk keeps your Aura and Nixplay digital photo frames filled from your own PhotoPrism and/or Immich library.
+    Fill Aura and Nixplay frames from Apple Photos, PhotoPrism and Immich. Build Sets from albums or filters and group them into Collections. Assign Collections to several frames and adjust sizing, limits and retention for each screen.
 
-    Point it at PhotoPrism, Immich, or both, add the frames you own, and it uploads the photos that match your rules on a schedule — at the right size and shape for each screen — and takes them back off when they no longer qualify. It remembers what it has already sent, so nothing is uploaded twice. Portrait and landscape frames each get what suits them.
-
-    Choose an Aura model to size new photos, give each frame a display name and identify gifts by recipient. Framewrk batches uploads per frame and retries syncs after Aura rate limits.
+    Browse Photos to see which frames received each photo. Sync removes library photos that no longer match before adding new ones. When upgrading from 1.x, back up /data and review the converted Collections and proposed removals on The Wall before confirming sync.
 
     Nothing needs configuring before the first start. Open the console on port 8770, sign in with the one-time password printed in the container log, and set everything up there.
 
@@ -30,45 +28,46 @@
 
     Send directly from the Framewrk iOS app or Photos Share Sheet without a photo library. Direct photos are independent of library rules, with delivery history and revocable device tokens.
 
-    All state is one SQLite file under /data, so a backup is one file.
-
-    Immich 3.1 or newer is supported; configure its URL and an API key in the console. Its optional star rating is used by the shared Quality rule. Requires an Aura and/or Nixplay account. Library sync also requires a reachable PhotoPrism and/or Immich server. Free to use; not open source. Not affiliated with Aura, Nixplay, PhotoPrism or Immich.
+    Keep /data private and back up the whole directory, including Apple session files. Immich requires version 3.1 or newer. Free to use. Framewrk is independent of Apple, Aura, Nixplay, PhotoPrism and Immich.
   </Overview>
 
   <Category>MediaApp:Photos Tools:Utilities</Category>
-  <ExtraSearchTerms>photoprism immich aura nixplay photo frame digital picture frame sync ios share upload</ExtraSearchTerms>
-  <Requires>An Aura and/or Nixplay account. PhotoPrism or Immich is optional for direct uploads.</Requires>
+  <ExtraSearchTerms>apple photos icloud shared album collections photoprism immich aura nixplay photo frame digital picture frame sync ios share upload</ExtraSearchTerms>
+  <Requires>An Aura and/or Nixplay account. Direct uploads need no library.</Requires>
 
   <Changes>
-### 1.3.11
+### 2.0.0
 
-This release includes all server updates since 1.3.4. Upgrading keeps your existing frame settings and photos. Back up the Framewrk database before upgrading.
+### How my brother got out of making one album
 
-### Frame setup and photo sizing
+For Christmas, I planned to give several family members Aura frames. My brother uses Framewrk too, so we’d each point our own Framewrk server at the same gifts. Our relatives would get a steady stream of fresh photos from both households.
 
-- Pick your Aura model in **Frames → Edit**. Framewrk sizes new PhotoPrism, Immich and mobile uploads for the display, preserves the photo’s proportions and leaves cropping to Aura. The list includes historical models and the Parker and Carver Stone Collection.
-- Changing the model or manual size affects future uploads only. To replace existing library photos, open the frame menu and choose **Re-optimize existing photos**. Review the count and confirm. Older uploads with unknown sizes are included. Direct mobile sends stay untouched.
-- Framewrk waits for Aura to confirm each replacement before removing the old copy. Replacing photos can reset positioning, comments or reactions and can affect copies shared outside Framewrk. You can cancel from the dashboard and resume from the frame menu. Completed replacements are skipped.
+Two things happened. First, I got tired of answering “Which photos go on this frame?” for every single frame. I wanted to pick the family photos once, send them to everyone on the Christmas list and still make an exception for one living room. That’s where Collections and Sets came from.
 
-### Sync and recovery
+Then, at the eleventh hour, my brother objected to the work involved in making a family-friendly album in PhotoPrism. I remembered he already had exactly the right photos in an Apple Photos Shared Album.
 
-- Each frame gets its own batch limit. While scheduled syncing is enabled, unfinished frames continue automatically after a short pause. Frames share matching downloads and resized copies. Run history now records per-frame counts.
-- Framewrk spaces Aura API requests at least one second apart and avoids a duplicate selection request. Large uploads may take longer. If Aura returns HTTP 429, the console shows when requests can resume. Framewrk honors Aura’s retry time or backs off for 15, 30 and then 60 minutes.
-- Scheduled library syncs and direct sends retry automatically after a cooldown. Nixplay can keep syncing during the pause. If a manual re-optimization hits the limit, resume it from the frame menu after the cooldown.
+So I did the sensible thing. To save my brother the trouble of making one album, I wrote an Apple Photos integration.
 
-### Names, gifts and account changes
+Et voilà, Framewrk 2.0.
 
-- Set a display name for an Aura or Nixplay frame in Framewrk. The web console, iOS app and share extension use it without renaming the frame or album at the provider. Clear it to follow the provider’s name again.
-- Unclaimed Aura gifts show the recipient’s name when available. Slideshow gifts have a separate label.
-- A successful account check or sync suspends missing Aura frames. Their settings and history return if the same frame ID reappears. You can also forget a missing frame locally without deleting photos from Aura.
-- Fixed the mobile Safari keyboard closing during frame edits, refreshed the console and installation icons, and updated the About screen.
+### What changed since 1.3.11
 
-### Companion app
+- **Collections and Sets** let you decide what to share once. A Set selects photos from one source. A Collection groups Sets for an audience. Put a PhotoPrism wedding search and an Apple Shared Album in “Family”, then assign it to six frames. Add a separate “Our favorites” Collection just to the kitchen. Edit “Family” once and all six pick up the change. Each frame gets a matching source photo once, even when several Sets or Collections include it.
+- **More control over selection.** Preview matches, duplicate a Set or Collection and combine filters such as people, places, dates, tags and ratings where supported. Choose whether any or all selected people must appear. Limit incoming photos separately from how long you keep deliveries. Override limits per frame. Frames can also follow all current and future Collections.
+- **Apple Photos.** Connect an Apple Account on your server or use a Shared Album’s permanent public link. Anyone with that link can view the album. Set a date window and photo count per album. Framewrk handles large albums in pages and reuses verified album indexes. If sign-in expires, The Wall prompts you to reconnect. Existing Apple deliveries stay protected while other sources continue.
+- **Photos shows what went where.** Browse each current library photo once, see the matching Collections and Sets on each frame, or search delivery history. Missing thumbnails fill in after upgrade with progress by source. Previews default to 90 days after the last removal. Change that in Settings without losing delivery history.
+- **Frame setup and sizing.** Manage Aura and Nixplay under Frames → Accounts. Choose Fit to preserve the whole image or Fill to center-crop to the screen. The choice applies to new deliveries. Aura re-optimization can replace existing PhotoPrism and Immich deliveries. It skips Apple Photos and direct sends.
+- **Sync and cleanup.** Framewrk checks for unmatched or expired deliveries before uploading or re-optimizing. Direct sends stay independent. With sync enabled, changing the selection mid-run schedules another pass using the new settings. New installations default to unlimited photos per batch.
+- **Aura performance and progress.** Framewrk batches transfers, reuses identical uploads across compatible frames and adjusts its pace as Aura responds. It checks delivery identities before removal and flags older records it cannot safely remove. The Wall uses friendly frame names and reports confirmed deliveries separately from upload work.
 
-The separately distributed iOS beta also received an updated icon and a Send button that stays visible as you scroll. It aligns with the destination list on wider screens and centers on compact screens. Updating the server does not install a new iOS build.
+### Upgrading from 1.x
+
+Back up your private data directory before updating. Framewrk also creates and verifies a database backup before converting the old rules. Frames that shared the global selection share a default Collection. Frame-specific selections get their own Collections. Frames without an eligible source wait for an assignment. Existing delivery records carry over.
+
+Open **The Wall** to review the wizard’s assignments. Choose **Preview changes** and check additions and removals for each frame, especially gifts. If a count looks wrong, edit the Collection or frame and preview again. Library sync waits for confirmation, even after a restart. A paused schedule stays paused. Fresh installations skip this review.
   </Changes>
 
-  <Date>2026-12-23</Date>
+  <Date>2026-12-26</Date>
   <MinVer>6.12</MinVer>
   <License>LicenseRef-Framewrk-EULA</License>
 
