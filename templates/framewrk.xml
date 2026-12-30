@@ -20,7 +20,7 @@
   <Overview>
     Sync photos from Apple iCloud Photos, PhotoPrism and Immich to Aura, Nixplay and Skylight frames. In Sources, choose Apple Photos to connect your Apple Account over HTTPS or add a public Shared Album link. Each Set selects photos from one source. Group Sets into Collections. Assign Collections to several frames and adjust sizing, limits and retention for each screen.
 
-    Browse Photos to see which frames received each photo. Sync removes library photos that no longer match before adding new ones. When upgrading from 1.x, back up /data and review the converted Collections and proposed removals on The Wall before confirming sync.
+    Browse Photos and Direct sends to see which frames received each photo. Block photos on selected frames or everywhere. The next sync removes blocked copies. Back up /data before upgrading. Sync removes library photos that no longer match before adding new ones. When upgrading from 1.x, back up /data and review the converted Collections and proposed removals on The Wall before confirming sync.
 
     Nothing needs configuring before the first start. Open the console on port 8770, sign in with the one-time password printed in the container log, and set everything up there.
 
@@ -38,17 +38,30 @@
   <Requires>An Aura, Nixplay or Skylight account with a frame. Scheduled sync uses Apple iCloud Photos, PhotoPrism or Immich. Direct sends work without a connected library.</Requires>
 
   <Changes>
-### 2.2.0
+### 2.3.0
 
-### Skylight photo frames
+### Photo blocking
 
-- Connect Skylight under **Frames → Accounts**. Send Collections to photo frames or preload a gift before activation. Skylight Calendars are unsupported.
-- Send photos directly from an iPhone or iPad using the Framewrk app or the share sheet. No photo library connection is required for direct sends.
-- Choose Fit or Fill and a model or custom resolution. When the screen size is unknown, Framewrk defaults to Fit with a 1920-pixel long edge.
-- When several Skylight frames need the same JPEG during a Collection sync, Framewrk uploads it once and tracks delivery separately for each gallery.
-- Run **Skylight inventory** manually or enable daily checks per frame. Review missing library photos in **Photos → Removed or hidden**. Daily checks are off by default.
+- Select library photos and direct sends together in Photos and block delivery on specific frames or all current and future frames.
+- Block a library photo across Collections without changing the original. Block a direct send separately to skip repeat sends of the same file. Unblocking allows a new send without resending automatically.
+- An all-frames block replaces individual blocks. Lifting it clears the block everywhere. For Nixplay, removing a photo from a shared album affects every screen playing it.
+- Review the affected destinations and managed copies before confirming. The next sync removes blocked copies across frames. Choose **Sync now** to start a full sync when you confirm. Paused frames wait until they resume.
+- Review removal status, edit a block or unblock multiple photos under **Photos → Blocked**. Set previews show delivery blocks separately from filter matches.
 
-Back up the entire `/data` directory before upgrading. After connecting Skylight, include `skylight.key` in every backup so Framewrk can read the saved session.
+### Photo galleries
+
+- Browse **Direct sends** by date or filename, filter by frame or status, and block multiple photos at once. The frame count shows successful deliveries. Open a photo for skipped destinations, delivery attempts and retries.
+- Find delivered app photos in **Photos → Current** and **History** with a Direct send badge and source filter.
+- Keep direct-send previews with delivery history beyond 90 days. Previously expired previews remain unavailable.
+- Scroll continuously through Photos and full Set previews, with a keyboard-accessible **Load more** button. **Select all loaded** leaves newly loaded photos unselected.
+
+### Skylight
+
+- Recheck the gallery when Skylight takes time to show a removal. This reduces stale entries in **Photos → Current** without repeating the delete request.
+
+### Upgrading
+
+Back up the complete `/data` directory before upgrading. This version adds a database migration for blocks and removal retries.
   </Changes>
 
   <Date>2026-12-30</Date>
