@@ -18,58 +18,40 @@
   <WebUI>http://[IP]:[PORT:8770]</WebUI>
 
   <Overview>
-    Sync photos from Apple iCloud Photos, PhotoPrism and Immich to Aura and Nixplay frames. In Sources, choose Apple Photos to connect your Apple Account over HTTPS or add a public Shared Album link. Each Set selects photos from one source. Group Sets into Collections. Assign Collections to several frames and adjust sizing, limits and retention for each screen.
+    Sync photos from Apple iCloud Photos, PhotoPrism and Immich to Aura, Nixplay and Skylight frames. In Sources, choose Apple Photos to connect your Apple Account over HTTPS or add a public Shared Album link. Each Set selects photos from one source. Group Sets into Collections. Assign Collections to several frames and adjust sizing, limits and retention for each screen.
 
     Browse Photos to see which frames received each photo. Sync removes library photos that no longer match before adding new ones. When upgrading from 1.x, back up /data and review the converted Collections and proposed removals on The Wall before confirming sync.
 
     Nothing needs configuring before the first start. Open the console on port 8770, sign in with the one-time password printed in the container log, and set everything up there.
 
+    Connect Skylight photo frames or preload gifts before activation. Optional inventory checks flag missing library photos for review.
+
     Join the iPhone and iPad public beta at https://testflight.apple.com/join/HZ7kN8k9 (iOS/iPadOS 18+, HTTPS access to your Framewrk server).
 
     Send directly from the Framewrk iOS app or Photos Share Sheet without a photo library. Direct photos are independent of library rules, with delivery history and revocable device tokens.
 
-    Keep /data private and back up the whole directory, including Apple session files. Immich requires version 3.1 or newer. Free to use. Framewrk is independent of Apple, Aura, Nixplay, PhotoPrism and Immich.
+    Keep /data private and back up the whole directory, including Apple session files and skylight.key. Immich requires version 3.1 or newer. Free to use. Framewrk is independent of Apple, Aura, Nixplay, Skylight, PhotoPrism and Immich.
   </Overview>
 
   <Category>MediaApp:Photos Tools:Utilities</Category>
-  <ExtraSearchTerms>apple photos icloud photos shared album collections photoprism immich aura nixplay photo frame digital picture frame sync ios share upload</ExtraSearchTerms>
-  <Requires>An Aura or Nixplay account with a frame. Scheduled sync uses Apple iCloud Photos, PhotoPrism or Immich. Direct sends work without a connected library.</Requires>
+  <ExtraSearchTerms>apple photos icloud photos shared album collections photoprism immich aura nixplay skylight photo frame digital picture frame sync ios share upload</ExtraSearchTerms>
+  <Requires>An Aura, Nixplay or Skylight account with a frame. Scheduled sync uses Apple iCloud Photos, PhotoPrism or Immich. Direct sends work without a connected library.</Requires>
 
   <Changes>
-### 2.1.0
+### 2.2.0
 
-### Collections and People Groups
+### Skylight photo frames
 
-- Edit Collections, Sets and People Groups on full pages. Use breadcrumbs to return to your draft.
-- Save named people from PhotoPrism and Immich as reusable People Groups. Combine groups with individuals, require someone from each group, and review which Collections and frames a change affects before saving.
+- Connect Skylight under **Frames → Accounts**. Send Collections to photo frames or preload a gift before activation. Skylight Calendars are unsupported.
+- Send photos directly from an iPhone or iPad using the Framewrk app or the share sheet. No photo library connection is required for direct sends.
+- Choose Fit or Fill and a model or custom resolution. When the screen size is unknown, Framewrk defaults to Fit with a 1920-pixel long edge.
+- When several Skylight frames need the same JPEG during a Collection sync, Framewrk uploads it once and tracks delivery separately for each gallery.
+- Run **Skylight inventory** manually or enable daily checks per frame. Review missing library photos in **Photos → Removed or hidden**. Daily checks are off by default.
 
-### Aura inventory
-
-- Check Aura frames daily or on demand. Review missing library deliveries in **Photos → Removed or hidden** and decide which frames may receive them again.
-
-### Photo selection
-
-- Exclude photos from one Set or every Set from a source in a Collection. Exclusions run before delivery limits. Existing selections keep their behavior by default.
-- In PhotoPrism and Immich, choose exactly one selected person or a group made up of selected people. PhotoPrism can also reject extra detected faces, including unnamed ones. Immich search may omit unnamed faces.
-- PhotoPrism can exclude photos with no detected faces. Unnamed faces count.
-- Browse Set previews by outcome and open a photo to see which filters, exclusions and limits affected it. Compare added and dropped photos after editing a draft.
-- Check a photo against a saved Set from Photos, or search by filename or PhotoPrism or Immich link in the preview. Run a deeper check when a source search leaves a photo out.
-- If a source cannot verify a rule, Framewrk preserves its deliveries and reports a partial sync on The Wall.
-
-### Library and sync improvements
-
-- Click a filename in Photo details to open the exact photo in PhotoPrism or Immich.
-- PhotoPrism checks fewer photos when verifying who appears alongside selected people.
-- Framewrk checks signed-in Apple Shared Album counts each run and refreshes change tags in the background. A swap that keeps the same count may appear on the next sync. Album exclusions still require fresh verification.
-- Nixplay verifies removals in batches and reuses upload connections.
-
-### Container privacy and installation
-
-- Container images now include only public project details in their build metadata. Framewrk checks both supported architectures for private metadata and credentials before publishing.
-- Updated the Unraid listing, container descriptions and setup guides to list all three supported photo sources, including Apple iCloud Photos.
+Back up the entire `/data` directory before upgrading. After connecting Skylight, include `skylight.key` in every backup so Framewrk can read the saved session.
   </Changes>
 
-  <Date>2026-12-29</Date>
+  <Date>2026-12-30</Date>
   <MinVer>6.12</MinVer>
   <License>LicenseRef-Framewrk-EULA</License>
 
